@@ -1,1 +1,2 @@
-Please enter the commit message for your chnages 
+Please enter the commit message for your changes
+ 

@@ -1,0 +1,14 @@
+// In Jenkins we can store data in variables & use them throughout the pipeline.
+// This helps in maintaining consistency & makes it easier to update values in one place 
+// In jenkins we have variables that are : 3 Types
+// Parameter variables, environment variables, and global variables.
+
+// Pararmeter varibales :
+// Runtime variables that can be passed to the pipeline when it is triggered.
+// These variables can be defined in the Jenkinsfile using the 'Parameters' block
+
+//Jenkins Provided vaiables :
+
+// Global variables : 
+// These are Jenkins proviables 
+

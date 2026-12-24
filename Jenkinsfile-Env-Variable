@@ -1,0 +1,37 @@
+// Step 1 : create a variable in the environment section of the pipeline
+// Step 2 : create a variable in a stage to be used in that particular stage only 
+pipeline{
+    agent any
+    tools{
+        maven 'mymaven'
+    }
+    environment{
+        BUILD_ENV = 'dev'
+        TEST_ENV = 'test'
+    }
+    stages{
+        stage('checkout code'){
+            steps{
+                echo "The build environment is ${BUILD_ENV}"
+                git 'https://github.com/sandesh-hub-c/DevOpsCodeDemo.git'
+            }
+        }
+        stage('code review'){
+            environment{
+                REVIEW_ENV = 'Dev-code review'
+            }
+            steps{
+                echo "The code review environment is ${REVIEW_ENV}"
+                echo "The build environment is ${BUILD_ENV}"
+                sh 'mvn pmd:pmd'
+            }
+        }
+        stage('Test the code'){
+            steps{
+                echo "The build environment is ${BUILD_ENV}"
+                echo "The test environment is ${TEST_ENV}"
+                sh 'mvn test'
+            }
+        }
+    }
+}

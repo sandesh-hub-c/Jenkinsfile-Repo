@@ -1,0 +1,52 @@
+// if condition - acondition to be checked
+// if the condition is true --> the block of the code will be executed
+// if the given condition is not true --> the block of code will not be executed
+// else other block of the code to be executed
+// In jenkins we write the condition using the Keyword "When" & "expression" to check the condition
+
+pipeline{
+    agent any
+
+    tools {
+        maven 'mymaven'
+    }
+
+    parameters{
+        choice(name:'ENV', choices:[' ', 'Dev', 'Qa'], description: 'select the Environments')
+    }
+    stages{
+        stage('build for Dev'){
+            when{
+                expression{
+                    return params.ENV == 'Dev'
+                }
+            }
+            steps{
+                git 'https://github.com/sandesh-hub-c/DevOpsCodeDemo.git'
+                mvn 'mvn compile'
+            }
+            post{
+                success{
+                    echo 'Build for Dev Environment is successful'
+                }
+            }
+        }
+        stage('build for QA'){
+            when{
+                expression{
+                    return params.ENV == 'Qa'
+                }
+            }
+            steps{
+                git 'https://github.com/sandesh-hub-c/DevOpsCodeDemo.git'
+                sh 'mvn pmd:pmd'
+            }
+            post{
+                success{
+                    echo 'Build for QA Environment is successful'
+                    recordIssues sourceCodeRetention: 'LAST_BUILD', tools: [pmdParser(pattern: '**/pmd.xml')]
+                }
+            }
+        }
+    }
+}
