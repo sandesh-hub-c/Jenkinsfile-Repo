@@ -1,0 +1,26 @@
+//Usecase 1 : How to write parameters in the pipeline 
+//Usecase 2 : How to use these parameters in stages -> steps of the pipeline
+
+pipeline {
+    agent any  
+
+    parameters {
+        string(name: 'PERSON', defaultValue: 'Rahul', description:'This is a Name')
+        string(name: 'TOOL', defaultValue: 'Jenkins', description:'Tool to learn')
+        choice(name: 'ENV', choices: ['Dev', 'Test', 'Prod'], description: 'These are the Environments to deploy')
+        choice(name: 'BRANCH', choices: ['dev', 'master', 'main'], description: 'These are the branches to deploy') 
+    }
+
+    stages {
+        stage('Pararmeter-demo'){
+            steps {
+                echo "Hello ${params.PERSON}"
+                echo "learning ${params.TOOL} is fun"
+                echo "working on environment ${params.ENV}"
+                echo "working on branch ${params.BRANCH}"
+            }
+         
+        }
+    }
+}
+
