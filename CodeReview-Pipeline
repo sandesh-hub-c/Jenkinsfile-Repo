@@ -1,0 +1,23 @@
+pipeline {
+    agent any
+    tools {
+        maven 'mymaven'
+    }
+    stages {
+        stage('Clone the Repo') {
+            steps {
+                git 'https://github.com/sandesh-hub-c/DevOpsCodeDemo.git'  
+            }
+        }
+        stage('Code Review') {
+            steps {
+                        sh 'mvn pmd:Pmd'
+                    }   
+                }
+        stage('Test Code'){
+            steps {
+                        sh 'mvn test'
+                    }   
+                }
+            }
+        }   
