@@ -1,0 +1,28 @@
+pipeline {
+    agent any
+    tools {
+        maven 'mymaven'
+    }
+    stages {
+        stage('Clone the Repo') {
+            steps {
+                git 'https://github.com/sandesh-hub-c/DevOpsCodeDemo.git'  
+            }
+        }
+        stage('Test the Code'){
+            steps {
+                sh 'mvn test'
+                script{
+                    timeout(time:10, unit:'MINUTES'){
+                        input(id:'BuildApproval', message:'Do you want to build the code?', ok:'Yes, Build it!')
+                    }
+                }
+            }
+        }
+        stage('Build the Code'){
+            steps{
+                sh 'mvn package'
+            }
+        }  
+    }
+} 
