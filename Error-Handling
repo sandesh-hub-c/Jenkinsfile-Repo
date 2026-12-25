@@ -1,0 +1,31 @@
+pipeline {
+    agent any
+    tools {
+        maven 'mymaven'
+    }
+    stages {
+        stage('Clone the Repo') {
+            steps {
+                git 'https://github.com/sandesh-hub-c/DevOpsCodeDemo.git'  
+            }
+        }
+        stage('Code Review') {
+            steps {
+                catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
+                    //retry(3) {
+                        sh 'mvn pmd:Pmd'
+                    //}   
+                }
+            }
+        }
+        stage('Test Code'){
+            steps {
+                //catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
+                    //retry(3) {
+                        sh 'mvn test'
+                    //}   
+                //}
+            }
+        }  
+    }
+} 
