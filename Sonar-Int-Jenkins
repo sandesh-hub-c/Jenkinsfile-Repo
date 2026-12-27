@@ -1,0 +1,40 @@
+pipeline {
+    agent any
+    tools {
+        maven 'mymaven'
+    }
+    stages {
+        stage('Clone the Repo') {
+            steps {
+                git 'https://github.com/Sonal0409/SonarQubeCoverageJava.git'  
+            }
+        }
+        stage('Build Code') {
+            steps {
+                sh 'mvn package'
+            }
+        }
+        // Add security scan with sonar qube
+        // use sonar client -sonartool
+        // use sonar server configuration -mysonar
+        stage('Scan the code'){            
+                environment{
+                    scannerHome = tool 'mysonar'
+                }
+            steps{
+                withSonarQubeEnv('mysonar'){
+                    sh '''${scannerHome}/bin/sonar-scanner \
+                        -Dsonar.projectKey=sonar-demo-123 \
+                        -Dsonar.java.binaries=target/classes \
+                        -Dsonar.organization=sonar-demo-123
+                    '''
+                }
+            }
+        }
+        stage('Deploy Code') {
+            steps {
+                echo "Deploy the code"
+                    }   
+                }
+            }
+        }   
