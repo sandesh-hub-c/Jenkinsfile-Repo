@@ -11,7 +11,7 @@ pipeline {
         }
         stage('Code Review') {
             steps {
-                        sh 'mvn pmd:Pmd'
+                        sh 'mvn pmd:pmd'
                     }   
                 }
         stage('Test Code'){
